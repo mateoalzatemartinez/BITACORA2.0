@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script>try { if (localStorage.getItem('bitacora-theme') === 'night') document.documentElement.dataset.theme = 'night'; } catch (e) {}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitácora de Proceso 2026 · Comunicación 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baumans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Interruptor global día / noche -->
+  <button class="liquid theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo nocturno">
+    <svg class="ico-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+  </button>
+
+  <!-- HERO 100vh -->
+  <header class="hero" id="hero">
+    <canvas id="tennis-canvas" aria-label="Escena 3D interactiva: una esfera de gel que rebota. Explótala y elige un apartado de la bitácora."></canvas>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+
+    <div class="hero-ui">
+      <p class="hero-tag">Bitácora de proceso • 2026</p>
+      <h1 class="hero-title" id="hero-title" aria-label="COMUNICACIÓN 3">COMUNICACIÓN 3</h1>
+
+      <button class="liquid hero-reset" id="btn-reset" type="button">Reiniciar</button>
+
+      <button class="liquid hero-back" id="btn-back" type="button">← Volver</button>
+
+      <!-- Cabecera del apartado (espacio derecho) -->
+      <div class="section-head" id="section-head" aria-live="polite">
+        <h2 id="section-title"></h2>
+        <p id="section-sub"></p>
+        <div class="glass-card" id="section-soon" hidden>Contenido de este apartado en preparación.</div>
+      </div>
+
+      <!-- Copia de seguridad (solo en Registro Descriptivo) -->
+      <div class="backup" id="backup">
+        <button class="liquid liquid-sm" id="btn-sintesis" type="button" hidden>Síntesis del semestre</button>
+        <button class="liquid liquid-sm" id="btn-export" type="button">Exportar copia de seguridad (JSON)</button>
+        <button class="liquid liquid-sm" id="btn-import" type="button">Importar copia</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+
+
+      <!-- Navegación entre los 3 periodos (galería) -->
+      <div class="period-nav" id="period-nav" aria-hidden="true">
+        <button class="liquid arrow" id="period-prev" type="button" aria-label="Periodo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="liquid arrow" id="period-next" type="button" aria-label="Periodo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <p class="period-label" id="period-label" aria-live="polite">Agosto – Septiembre</p>
+      </div>
+
+      <div class="hero-actions">
+        <button class="liquid hero-cta" id="cta-explode" type="button">EXPLODE</button>
+
+        <div class="choices" id="choices" role="group" aria-label="Secciones de la bitácora">
+          <button class="liquid" type="button" data-fig="house" aria-pressed="false" style="--i:0">Registro Descriptivo</button>
+          <button class="liquid" type="button" data-fig="compass" aria-pressed="false" style="--i:1">Reflexión Metacognitiva</button>
+          <button class="liquid" type="button" data-fig="gear" aria-pressed="false" style="--i:2">Decisiones y Autoevaluación</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO: entradas semanales SQA -->
+  <main id="software" class="bitacora">
+    <div class="night-stars" id="night-stars" aria-hidden="true"></div>
+    <div class="bitacora-inner">
+      <p class="sw-kicker">Comunicación 3 · Aprendizaje autónomo</p>
+      <h2 class="bitacora-title">Software y herramientas</h2>
+      <p class="bitacora-intro">Tres herramientas trabajadas durante el semestre. Toca el ícono para recorrer la presentación completa; el pentágono resume en qué habilidades avancé con cada una.</p>
+
+      <div class="sw-grid" id="sw-grid">
+        <article class="sw-card" data-sw="fusion">
+          <button class="sw-icon liquid" type="button" data-open="fusion" aria-label="Abrir la presentación de Autodesk Fusion">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 12.5v27L32 58 10 45.500v-27z"/><path d="M10 18.500L32 31l22-12.500M32 31v27"/></svg>
+          </button>
+          <h3>Autodesk Fusion</h3>
+          <p class="sw-lema" data-lema="fusion"></p>
+          <div class="sw-radar" data-radar="fusion"></div>
+          <button class="liquid mini sw-open" type="button" data-open="fusion">Ver presentación</button>
+        </article>
+
+        <article class="sw-card" data-sw="affinity">
+          <button class="sw-icon liquid" type="button" data-open="affinity" aria-label="Abrir la presentación de Affinity">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c9 11 15 19 15 28a15 15 0 0 1-30 0C17 25 23 17 32 6z"/><path d="M32 20v38M32 40l-8-7M32 46l8-7"/></svg>
+          </button>
+          <h3>Affinity</h3>
+          <p class="sw-lema" data-lema="affinity"></p>
+          <div class="sw-radar" data-radar="affinity"></div>
+          <button class="liquid mini sw-open" type="button" data-open="affinity">Ver presentación</button>
+        </article>
+
+        <article class="sw-card" data-sw="ia">
+          <button class="sw-icon liquid" type="button" data-open="ia" aria-label="Abrir la presentación de Manejo de IA">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 8l5.500 15.500L51 29l-15.500 5.500L30 50l-5.500-15.500L9 29l15.500-5.500z"/><path d="M50 8v12M44 14h12M50 42v14M43 49h14"/></svg>
+          </button>
+          <h3>Manejo de IA</h3>
+          <p class="sw-lema" data-lema="ia"></p>
+          <div class="sw-radar" data-radar="ia"></div>
+          <button class="liquid mini sw-open" type="button" data-open="ia">Ver presentación</button>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="cube-tip" id="cube-tip" role="status"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal flotante: bitácora de sesión (un cubo) -->
+  <div class="modal-root" id="modal" hidden>
+    <div class="modal-blur"></div>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <span class="modal-badge" id="modal-badge">Sesión 1</span>
+        <h3 id="modal-title">Bitácora de sesión</h3>
+      </header>
+
+      <form id="session-form" autocomplete="off">
+        <div class="form-grid">
+          <label class="field">
+            <span>Título / Número de sesión</span>
+            <input type="text" id="f-titulo" maxlength="120">
+          </label>
+          <label class="field">
+            <span>Fecha</span>
+            <input type="date" id="f-fecha">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Objetivos de la clase</span>
+          <input type="text" id="f-objetivos">
+        </label>
+
+        <label class="field">
+          <span>Temáticas manejadas</span>
+          <input type="text" id="f-tematicas">
+        </label>
+
+        <label class="field">
+          <span>Desarrollo de la clase</span>
+          <textarea id="f-desarrollo" rows="7"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Reflexión de la clase</span>
+          <textarea id="f-reflexion" rows="5"></textarea>
+        </label>
+
+        <div class="field">
+          <span>Evidencia visual (imágenes)</span>
+          <label class="file-btn">
+            + Adjuntar imágenes
+            <input type="file" id="f-imagenes" accept="image/*" multiple hidden>
+          </label>
+          <div class="gallery" id="gallery"></div>
+        </div>
+
+        <footer class="modal-foot">
+          <span class="modal-toast" id="modal-toast" role="status"></span>
+          <button class="liquid" id="btn-close" type="button">Cerrar</button>
+          <button class="liquid liquid-primary" id="btn-save" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <!-- Modal flotante: reflexión metacognitiva (un electrón) -->
+  <div class="modal-root" id="modal-ref" hidden>
+    <div class="modal-blur"></div>
+    <section class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="ref-title">
+      <header class="modal-head">
+        <span class="modal-badge" id="ref-badge">Nueva reflexión</span>
+        <h3 id="ref-title">Reflexión metacognitiva</h3>
+      </header>
+
+      <form id="ref-form" autocomplete="off">
+        <div class="form-grid">
+          <label class="field">
+            <span>Título o pregunta detonante</span>
+            <input type="text" id="r-titulo" maxlength="160" placeholder="¿Qué aprendí y cómo lo aprendí?">
+          </label>
+          <label class="field">
+            <span>Fecha</span>
+            <input type="date" id="r-fecha">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Reflexión</span>
+          <textarea id="r-texto" rows="10"></textarea>
+        </label>
+
+        <footer class="modal-foot">
+          <button class="liquid liquid-sm liquid-danger" id="ref-delete" type="button" hidden>Eliminar</button>
+          <span class="modal-toast" id="ref-toast" role="status"></span>
+          <button class="liquid" id="ref-close" type="button">Cerrar</button>
+          <button class="liquid liquid-primary" id="ref-save" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <!-- Tarjeta flotante de una decisión -->
+  <div class="dec-card" id="dec-card" role="status">
+    <p class="dec-text" id="dec-text"></p>
+    <div class="dec-foot">
+      <time id="dec-date"></time>
+      <button class="liquid liquid-sm" id="dec-edit" type="button">Editar</button>
+    </div>
+  </div>
+
+  <!-- Modal flotante: decisión (un nodo del árbol) -->
+  <div class="modal-root" id="modal-dec" hidden>
+    <div class="modal-blur"></div>
+    <section class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="dec-title">
+      <header class="modal-head">
+        <span class="modal-badge" id="dec-badge">Nueva decisión</span>
+        <h3 id="dec-title">Decisión del proyecto</h3>
+      </header>
+
+      <form id="dec-form" autocomplete="off">
+        <label class="field">
+          <span>Decisión tomada</span>
+          <textarea id="d-texto" rows="6" placeholder="¿Qué decidiste y por qué?"></textarea>
+        </label>
+        <label class="field field-short">
+          <span>Fecha</span>
+          <input type="date" id="d-fecha">
+        </label>
+
+        <footer class="modal-foot">
+          <button class="liquid liquid-sm liquid-danger" id="dec-delete" type="button" hidden>Eliminar</button>
+          <span class="modal-toast" id="dec-toast" role="status"></span>
+          <button class="liquid" id="dec-close" type="button">Cerrar</button>
+          <button class="liquid liquid-primary" id="dec-save" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <!-- Ventana de lectura (aprendido / pendiente / decisiones / síntesis) -->
+  <div class="modal-root" id="modal-info" hidden>
+    <div class="modal-blur"></div>
+    <section class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="info-title">
+      <header class="modal-head">
+        <span class="modal-badge" id="info-badge"></span>
+        <h3 id="info-title"></h3>
+      </header>
+      <p class="info-meta" id="info-meta"></p>
+      <div class="info-body" id="info-body"></div>
+      <footer class="modal-foot"><button class="liquid" id="info-close" type="button">Cerrar</button></footer>
+    </section>
+  </div>
+
+  <!-- Visor de presentaciones -->
+  <div class="modal-root" id="viewer" hidden>
+    <div class="modal-blur"></div>
+    <section class="modal viewer-panel" role="dialog" aria-modal="true" aria-labelledby="v-title">
+      <header class="v-head">
+        <div><p class="v-kicker">Presentación</p><h3 id="v-title"></h3></div>
+        <p class="v-count" id="v-count" aria-live="polite"></p>
+        <button class="liquid liquid-sm" type="button" id="v-close">Cerrar</button>
+      </header>
+      <div class="v-stage">
+        <button class="liquid arrow" id="v-prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <img id="v-img" alt="">
+        <button class="liquid arrow" id="v-next" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="v-thumbs" id="v-thumbs" role="tablist" aria-label="Páginas"></div>
+    </section>
+  </div>
+
+  <script type="module" src="tennis-hero.js"></script>
+  <script type="module" src="software.js"></script>
+</body>
+</html>
