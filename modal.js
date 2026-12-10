@@ -1,4 +1,5 @@
 import { getSession, saveSession } from './db.js';
+import { getPublicado } from './publicados.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -154,7 +155,7 @@ export async function openSession({ id, n, base = null }) {
   F.titulo.focus({ preventScroll: true });
 
   try {
-    const rec = await getSession(id);
+    const rec = (await getSession(id)) || (await getPublicado(id));
     if (token !== openToken || !rec) return;
     F.titulo.value = rec.titulo || `Sesión ${n}`;
     F.fecha.value = rec.fecha || '';

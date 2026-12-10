@@ -7,6 +7,7 @@ import { getAllKeys, getAllReflexiones, getAllDecisiones, exportBackup, importBa
 import { initModal, openSession, closeSession, isModalOpen } from './modal.js';
 import { initRefModal, openReflexion, closeReflexion, isRefModalOpen } from './reflexion-modal.js';
 import { initDecModal, openDecision, closeDecision, isDecModalOpen } from './decision-modal.js';
+import { idsPublicados } from './publicados.js';
 import { initInfo, openInfo, closeInfo, isInfoOpen } from './info-modal.js';
 import { PERIODOS, SESIONES, SINTESIS, periodoDeFecha } from './datos-bitacora.js';
 
@@ -1217,7 +1218,8 @@ const mirrorGhostMat = new THREE.MeshPhysicalMaterial({ color: 0xdbeaf7, roughne
 const cubePickables = () => cubes.filter((c) => c.userData.ses);
 
 async function refreshSaved() {
-  try { savedKeys = new Set(await getAllKeys()); }
+  savedKeys = new Set(await idsPublicados());                       // ediciones publicadas en datos-publicados.json
+  try { (await getAllKeys()).forEach((k) => savedKeys.add(k)); }    // + las que guardó este navegador
   catch (e) { console.warn('IndexedDB no disponible', e); }
   assignCubes();
 }
@@ -1288,7 +1290,7 @@ function updateCubes(dt) {
   // Etiqueta flotante
   if (hoveredCube) {
     const u = hoveredCube.userData;
-    sec.tip.textContent = `${u.ses.titulo}${u.saved ? ' · editada por ti' : ''}`;
+    sec.tip.textContent = `${u.ses.titulo}${u.saved ? ' · con notas' : ''}`;
     sec.tip.style.transform = `translate(${tipX + 16}px, ${tipY + 16}px)`;
     sec.tip.classList.add('is-show');
   } else sec.tip.classList.remove('is-show');
